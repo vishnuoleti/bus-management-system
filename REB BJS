@@ -1,0 +1,132 @@
+#include <stdio.h>
+#include <string.h>
+
+struct bus {
+    int busNo;
+    char driver[50];
+    char arrival[20];
+    char departure[20];
+    char from[30];
+    char to[30];
+    int seats[32];
+};
+
+struct bus b[10];
+int totalBuses = 0;
+
+// Function to add bus
+void addBus() {
+    printf("\nEnter Bus Number: ");
+    scanf("%d", &b[totalBuses].busNo);
+
+    printf("Enter Driver Name: ");
+    scanf("%s", b[totalBuses].driver);
+
+    printf("Arrival Time: ");
+    scanf("%s", b[totalBuses].arrival);
+
+    printf("Departure Time: ");
+    scanf("%s", b[totalBuses].departure);
+
+    printf("From: ");
+    scanf("%s", b[totalBuses].from);
+
+    printf("To: ");
+    scanf("%s", b[totalBuses].to);
+
+    for (int i = 0; i < 32; i++) {
+        b[totalBuses].seats[i] = 0;
+    }
+
+    totalBuses++;
+    printf("\nBus Added Successfully!\n");
+}
+
+// Function to view buses
+void viewBuses() {
+    printf("\n--- Bus List ---\n");
+    for (int i = 0; i < totalBuses; i++) {
+        printf("\nBus No: %d\nDriver: %s\nFrom: %s\nTo: %s\nArrival: %s\nDeparture: %s\n",
+               b[i].busNo, b[i].driver, b[i].from, b[i].to,
+               b[i].arrival, b[i].departure);
+    }
+}
+
+// Function to search bus
+void searchBus() {
+    int num, found = 0;
+    printf("\nEnter Bus Number to search: ");
+    scanf("%d", &num);
+
+    for (int i = 0; i < totalBuses; i++) {
+        if (b[i].busNo == num) {
+            printf("\nBus Found!\nDriver: %s\nFrom: %s\nTo: %s\n",
+                   b[i].driver, b[i].from, b[i].to);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("\nBus Not Found!\n");
+    }
+}
+
+// Function to book seat
+void bookSeat() {
+    int num, seatNo;
+
+    printf("\nEnter Bus Number: ");
+    scanf("%d", &num);
+
+    for (int i = 0; i < totalBuses; i++) {
+        if (b[i].busNo == num) {
+            printf("\nAvailable Seats:\n");
+
+            for (int j = 0; j < 32; j++) {
+                if (b[i].seats[j] == 0)
+                    printf("%d ", j + 1);
+            }
+
+            printf("\nEnter Seat Number: ");
+            scanf("%d", &seatNo);
+
+            if (b[i].seats[seatNo - 1] == 0) {
+                b[i].seats[seatNo - 1] = 1;
+                printf("\nSeat Booked Successfully!\n");
+            } else {
+                printf("\nSeat Already Booked!\n");
+            }
+            return;
+        }
+    }
+
+    printf("\nBus Not Found!\n");
+}
+
+// Main function
+int main() {
+    int choice;
+
+    while (1) {
+        printf("\n==== Bus Management System ====\n");
+        printf("1. Add Bus\n");
+        printf("2. View Buses\n");
+        printf("3. Search Bus\n");
+        printf("4. Book Seat\n");
+        printf("5. Exit\n");
+        printf("Enter your choice: ");
+
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1: addBus(); break;
+            case 2: viewBuses(); break;
+            case 3: searchBus(); break;
+            case 4: bookSeat(); break;
+            case 5: return 0;
+            default: printf("\nInvalid Choice!\n");
+        }
+    }
+
+    return 0;
+}
